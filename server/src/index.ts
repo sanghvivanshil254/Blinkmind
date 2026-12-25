@@ -4,6 +4,7 @@ import express from "express";
 import { Server } from "socket.io";
 import { config } from "./config.js";
 import { initDb } from "./db/index.js";
+import { seedDemoGame } from "./db/seed.js";
 import { recoverTimers } from "./game/engine.js";
 import { redis } from "./redis/index.js";
 import { createAdminRouter } from "./routes/admin.js";
@@ -40,6 +41,7 @@ async function main() {
   await redis.connect();
   await initDb();
   await seedDemoUsers();
+  await seedDemoGame();
   await recoverTimers(io);
 
   httpServer.listen(config.port, () => {
