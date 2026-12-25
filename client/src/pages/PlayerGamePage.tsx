@@ -11,8 +11,9 @@ import {
   SERVER_EVENTS,
   StateSnapshot,
 } from "@blinkmind/shared";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
-import { LeaderboardCard } from "../components/LeaderboardCard";
+import { LeaderboardCard, formatPoints } from "../components/LeaderboardCard";
 import { ReconnectingOverlay } from "../components/ReconnectingOverlay";
 import { useCountdown } from "../hooks/useCountdown";
 import { createGameSocket, getPlayerToken } from "../socket";
@@ -281,6 +282,9 @@ export function PlayerGamePage() {
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/" />
+      </div>
       <BrandHeader />
       <ReconnectingOverlay visible={disconnected && !error} />
 
@@ -386,7 +390,7 @@ export function PlayerGamePage() {
                 <span className="badge badge-correct" style={{ fontSize: "1rem", alignSelf: "center" }}>
                   ✓ Correct
                 </span>
-                <h2 style={{ margin: 0 }}>+{snapshot.lastResult.pointsEarned} pts</h2>
+                <h2 style={{ margin: 0 }}>+{formatPoints(snapshot.lastResult.pointsEarned)} pts</h2>
               </>
             ) : (
               <>
@@ -397,7 +401,7 @@ export function PlayerGamePage() {
               </>
             )}
             <p style={{ margin: 0, fontWeight: 700 }}>
-              Total: {snapshot.score} pts · Rank #{snapshot.rank ?? "-"}
+              Total: {formatPoints(snapshot.score)} pts · Rank #{snapshot.rank ?? "-"}
             </p>
             <button
               type="button"
@@ -424,7 +428,7 @@ export function PlayerGamePage() {
           <section className="card center stack">
             <h2 style={{ margin: 0 }}>Game finished</h2>
             <p style={{ fontSize: "1.3rem", fontWeight: 800, margin: 0 }}>
-              Rank #{snapshot.rank ?? "-"} · {snapshot.score} pts
+              Rank #{snapshot.rank ?? "-"} · {formatPoints(snapshot.score)} pts
             </p>
             <div className="row" style={{ justifyContent: "center" }}>
               <Link to="/" className="btn" style={{ textDecoration: "none" }}>
@@ -468,7 +472,7 @@ export function PlayerGamePage() {
                         Your choice:{" "}
                         <strong>{optionText(item.options, item.chosenOption, item.chosenText)}</strong>
                       </span>
-                      <span>+{item.pointsEarned ?? 0} pts</span>
+                      <span>+{formatPoints(item.pointsEarned ?? 0)} pts</span>
                     </div>
                     <div className="muted">
                       Correct answer:{" "}

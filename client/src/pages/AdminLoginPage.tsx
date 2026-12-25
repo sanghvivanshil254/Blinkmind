@@ -1,5 +1,7 @@
 import { FormEvent, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { TOUR_TRIGGER_KEY } from "../components/AppTour";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
 
 const ADMIN_TOKEN_KEY = "blinkmind:adminToken";
@@ -27,6 +29,7 @@ export function AdminLoginPage() {
         return;
       }
       sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
+      sessionStorage.setItem(TOUR_TRIGGER_KEY, "admin");
       navigate("/admin");
     } catch {
       setError("Server unreachable. Check your connection and try again.");
@@ -37,14 +40,12 @@ export function AdminLoginPage() {
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/auth" />
+      </div>
       <BrandHeader showSubtitle />
       <section className="card stack">
-        <div className="row space-between">
-          <h2 style={{ margin: 0 }}>Admin sign in</h2>
-          <Link to="/" className="muted">
-            ← Back to join
-          </Link>
-        </div>
+        <h2 style={{ margin: 0 }}>Admin sign in</h2>
         <form className="stack" onSubmit={onSubmit}>
           <label htmlFor="admin-email">
             Email

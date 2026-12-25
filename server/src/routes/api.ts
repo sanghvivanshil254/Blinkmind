@@ -600,7 +600,7 @@ export function createApiRouter(io: Server): Router {
         options: q.options,
         correctOption: q.correct_option,
         chosenOption: q.chosen_option,
-        pointsEarned: q.points_earned ?? 0,
+        pointsEarned: Number(q.points_earned ?? 0),
         correct: q.chosen_option !== null && q.chosen_option === q.correct_option,
       })),
     });

@@ -239,7 +239,7 @@ export function createAdminRouter(io: Server): Router {
         leaderboard = playersRes.rows.map((p, idx) => ({
           playerId: p.id,
           nickname: p.nickname,
-          score: p.final_score,
+          score: Number(p.final_score),
           rank: idx + 1,
         }));
         playerCount = leaderboard.length;

@@ -1,5 +1,6 @@
 -- KEYS[1] = game:{id}
 -- KEYS[2] = game:{id}:answers:{q}
+-- KEYS[3] = game:{id}:streaks
 -- ARGV[1] = playerId
 -- ARGV[2] = expectedQuestionIndex
 -- ARGV[3] = chosenOption
@@ -40,15 +41,18 @@ if nowMs >= deadline then
   return {'late', ''}
 end
 
-local responseMs = math.max(0, math.min(tonumber(ARGV[5]), nowMs - startTime))
-local timeLeftMs = math.max(0, deadline - nowMs)
-local points = 0
+local durationMs = tonumber(ARGV[5])
+local responseMs = math.max(0, math.min(durationMs, nowMs - startTime))
+local timeLeftMs = math.max(0, math.min(durationMs, deadline - nowMs))
+local scaledPoints = 0
 if ARGV[3] == ARGV[4] then
-  points = math.floor(500 + 500 * (timeLeftMs / tonumber(ARGV[5])) + 0.5)
+  local prevStreak = tonumber(redis.call('HGET', KEYS[3], ARGV[1]) or '0') or 0
+  local streakBonus = (prevStreak >= 1) and 1 or 0
+  scaledPoints = math.floor((7 + 2 * (timeLeftMs / durationMs) + streakBonus) * 100 + 0.5)
 end
 
--- Format: option:responseMs:points
-local value = ARGV[3] .. ':' .. tostring(responseMs) .. ':' .. tostring(points)
+-- Format: option:responseMs:scaledPoints
+local value = ARGV[3] .. ':' .. tostring(responseMs) .. ':' .. tostring(scaledPoints)
 local inserted = redis.call('HSETNX', KEYS[2], ARGV[1], value)
 if inserted == 0 then
   local saved = redis.call('HGET', KEYS[2], ARGV[1])

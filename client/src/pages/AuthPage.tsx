@@ -1,5 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { TOUR_TRIGGER_KEY } from "../components/AppTour";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
 
 type AuthMode = "login" | "register";
@@ -42,6 +44,7 @@ function routeForRole(role: UserRole): string {
 function saveSession(token: string, user: AuthUser): void {
   sessionStorage.setItem("blinkmind:authToken", token);
   sessionStorage.setItem("blinkmind:user", JSON.stringify(user));
+  sessionStorage.setItem(TOUR_TRIGGER_KEY, user.role);
   if (user.role === "admin") {
     sessionStorage.setItem("blinkmind:adminToken", token);
   }
@@ -123,6 +126,9 @@ export function AuthPage({ defaultMode = "login" }: { defaultMode?: AuthMode }) 
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/" />
+      </div>
       <BrandHeader showSubtitle />
 
       <section className="card stack">

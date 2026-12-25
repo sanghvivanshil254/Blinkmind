@@ -9,6 +9,7 @@ import {
   QUESTION_LEAD_MS,
   QuestionEndPayload,
   SCORE_MULTIPLIER,
+  SCORE_SCALE,
   SERVER_EVENTS,
   StateSnapshot,
   scoreFromRanked,
@@ -208,7 +209,7 @@ export async function buildSnapshot(
         lastResult = {
           questionIndex,
           correct: lockedOption === correctOption,
-          pointsEarned: Number(ptsStr),
+          pointsEarned: Number(ptsStr) / SCORE_SCALE,
           totalScore: score,
           rank: rank ?? 1,
           chosenOption: lockedOption,
@@ -383,7 +384,7 @@ export async function finaliseQuestion(
       if (saved) {
         const [optStr, , ptsStr] = saved.split(":");
         chosenOption = Number(optStr);
-        pointsEarned = Number(ptsStr);
+        pointsEarned = Number(ptsStr) / SCORE_SCALE;
       }
       return {
         playerId,
@@ -423,7 +424,7 @@ export async function finaliseQuestion(
         playerId,
         Number(optStr),
         Number(respStr),
-        Number(ptsStr)
+        Number(ptsStr) / SCORE_SCALE
       );
     });
     await pool.query(

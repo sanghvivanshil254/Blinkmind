@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
 
 const ADMIN_TOKEN_KEY = "blinkmind:adminToken";
@@ -93,14 +94,12 @@ export function AdminQuizzesPage() {
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/admin" label="Games" />
+      </div>
       <BrandHeader showSubtitle />
       <section className="card stack">
-        <div className="row space-between">
-          <h2 style={{ margin: 0 }}>Admin · Quizzes</h2>
-          <Link to="/admin" className="muted">
-            ← Back to games
-          </Link>
-        </div>
+        <h2 style={{ margin: 0 }}>Admin · Quizzes</h2>
 
         {error && <div className="error-banner">{error}</div>}
         {!error && quizzes === null && <p className="muted" style={{ margin: 0 }}>Loading quizzes…</p>}

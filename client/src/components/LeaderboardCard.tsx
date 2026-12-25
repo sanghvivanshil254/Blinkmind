@@ -1,5 +1,9 @@
 import { LeaderboardEntry } from "@blinkmind/shared";
 
+export function formatPoints(value: number): string {
+  return Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/\.?0+$/, "");
+}
+
 function rankLabel(rank: number): string {
   if (rank === 1) return "#1 🥇";
   if (rank === 2) return "#2 🥈";
@@ -49,7 +53,7 @@ export function LeaderboardCard({
                   <span>{entry.nickname}</span>
                   {isYou && <span className="badge badge-you">You</span>}
                 </span>
-                <span>{entry.score} pts</span>
+                <span>{formatPoints(entry.score)} pts</span>
               </div>
             );
           })}
@@ -60,7 +64,7 @@ export function LeaderboardCard({
                 <span>{ownNickname ?? "Player"}</span>
                 <span className="badge badge-you">You</span>
               </span>
-              <span>{ownScore ?? 0} pts</span>
+              <span>{formatPoints(ownScore ?? 0)} pts</span>
             </div>
           )}
         </div>

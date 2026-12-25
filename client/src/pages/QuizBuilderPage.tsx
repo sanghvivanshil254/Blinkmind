@@ -1,5 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { AppTour } from "../components/AppTour";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
 import { setHostToken } from "../socket";
 
@@ -25,6 +27,7 @@ export function QuizBuilderPage() {
   const [error, setError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
 
   useEffect(() => {
     if (!editQuizId) {
@@ -184,18 +187,24 @@ export function QuizBuilderPage() {
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/" />
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => setTourOpen(true)}
+        >
+          Take tour
+        </button>
+      </div>
       <BrandHeader />
+      <AppTour role="host" open={tourOpen} onClose={() => setTourOpen(false)} />
       {loading ? (
         <div className="card center muted">Loading quiz…</div>
       ) : (
         <form className="stack" onSubmit={onSubmit}>
           <section className="card stack">
-            <div className="row space-between">
-              <h2 style={{ margin: 0 }}>{editQuizId ? "Edit quiz" : "Create quiz"}</h2>
-              <Link to="/" className="muted">
-                ← Back to join
-              </Link>
-            </div>
+            <h2 style={{ margin: 0 }}>{editQuizId ? "Edit quiz" : "Create quiz"}</h2>
             <label htmlFor="quiz-title">
               Quiz title
               <input

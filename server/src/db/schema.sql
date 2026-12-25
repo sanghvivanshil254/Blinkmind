@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS players (
   id UUID PRIMARY KEY,
   game_id UUID NOT NULL REFERENCES games(id) ON DELETE CASCADE,
   nickname TEXT NOT NULL,
-  final_score INT NOT NULL DEFAULT 0,
+  final_score NUMERIC(10,2) NOT NULL DEFAULT 0,
   UNIQUE (game_id, nickname)
 );
 
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS answers (
   player_id UUID NOT NULL REFERENCES players(id) ON DELETE CASCADE,
   option INT NOT NULL,
   response_ms INT NOT NULL,
-  points INT NOT NULL,
+  points NUMERIC(10,2) NOT NULL,
   PRIMARY KEY (game_id, question_id, player_id)
 );
 

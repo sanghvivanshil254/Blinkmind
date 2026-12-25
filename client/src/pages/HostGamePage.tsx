@@ -9,8 +9,10 @@ import {
   SERVER_EVENTS,
   StateSnapshot,
 } from "@blinkmind/shared";
+import { AppTour } from "../components/AppTour";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
-import { LeaderboardCard } from "../components/LeaderboardCard";
+import { LeaderboardCard, formatPoints } from "../components/LeaderboardCard";
 import { QrCode } from "../components/QrCode";
 import { ReconnectingOverlay } from "../components/ReconnectingOverlay";
 import { useCountdown } from "../hooks/useCountdown";
@@ -51,6 +53,7 @@ export function HostGamePage() {
   const [disconnected, setDisconnected] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [soundOn, setSoundOn] = useState(() => localStorage.getItem(SOUND_KEY) !== "0");
+  const [tourOpen, setTourOpen] = useState(false);
   const soundOnRef = useRef(soundOn);
   const editQuizId = localStorage.getItem(`blinkmind:quizId:${gameId}`);
 
@@ -71,7 +74,7 @@ export function HostGamePage() {
     if (!snapshot) return;
     const header = "Rank,Nickname,Score";
     const rows = snapshot.leaderboard.map((e) =>
-      [csvCell(e.rank), csvCell(e.nickname), csvCell(e.score)].join(",")
+      [csvCell(e.rank), csvCell(e.nickname), csvCell(formatPoints(e.score))].join(",")
     );
     const blob = new Blob([[header, ...rows].join("\n")], {
       type: "text/csv;charset=utf-8;",
@@ -233,7 +236,23 @@ export function HostGamePage() {
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/host/new" />
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => setTourOpen(true)}
+        >
+          Take tour
+        </button>
+      </div>
       <BrandHeader />
+      <AppTour
+        role="host"
+        autoStart={false}
+        open={tourOpen}
+        onClose={() => setTourOpen(false)}
+      />
       <ReconnectingOverlay visible={disconnected && !error} />
 
       {error && (

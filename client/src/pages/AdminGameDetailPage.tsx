@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { LeaderboardEntry } from "@blinkmind/shared";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
 import { LeaderboardCard } from "../components/LeaderboardCard";
 
@@ -104,14 +105,12 @@ export function AdminGameDetailPage() {
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/admin" label="Games" />
+      </div>
       <BrandHeader showSubtitle />
       <section className="card stack">
-        <div className="row space-between">
-          <h2 style={{ margin: 0 }}>Game detail</h2>
-          <Link to="/admin" className="muted">
-            ← Back to games
-          </Link>
-        </div>
+        <h2 style={{ margin: 0 }}>Game detail</h2>
 
         {error && <div className="error-banner">{error}</div>}
         {!error && !game && <p className="muted" style={{ margin: 0 }}>Loading game…</p>}

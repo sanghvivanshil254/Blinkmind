@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { AppTour } from "../components/AppTour";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
 
 const ADMIN_TOKEN_KEY = "blinkmind:adminToken";
@@ -19,6 +21,7 @@ export function AdminDashboardPage() {
   const navigate = useNavigate();
   const [games, setGames] = useState<AdminGameSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [tourOpen, setTourOpen] = useState(false);
 
   useEffect(() => {
     const token = sessionStorage.getItem(ADMIN_TOKEN_KEY);
@@ -62,7 +65,18 @@ export function AdminDashboardPage() {
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/" />
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => setTourOpen(true)}
+        >
+          Take tour
+        </button>
+      </div>
       <BrandHeader showSubtitle />
+      <AppTour role="admin" open={tourOpen} onClose={() => setTourOpen(false)} />
       <section className="card stack">
         <div className="row space-between">
           <h2 style={{ margin: 0 }}>Admin · Games</h2>

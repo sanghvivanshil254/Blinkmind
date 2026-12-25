@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
 
 export function NotFoundPage() {
   return (
     <main className="page center">
+      <div className="back-bar">
+        <BackButton fallbackTo="/" />
+      </div>
       <BrandHeader />
       <section className="card">
         <h2>Page not found</h2>

@@ -26,6 +26,7 @@ export const gameKeys = {
   nicknames: (id: string) => `game:${id}:nicknames`,
   answers: (id: string, q: number) => `game:${id}:answers:${q}`,
   scores: (id: string) => `game:${id}:scores`,
+  streaks: (id: string) => `game:${id}:streaks`,
   token: (hash: string) => `token:${hash}`,
   pin: (pin: string) => `pin:${pin}`,
   questions: (id: string) => `game:${id}:questions`,
@@ -41,9 +42,10 @@ export async function runSubmitAnswer(
 ): Promise<[string, string]> {
   const result = await redis.eval(
     submitAnswerLua,
-    2,
+    3,
     gameKeys.game(gameId),
     gameKeys.answers(gameId, questionIndex),
+    gameKeys.streaks(gameId),
     playerId,
     String(questionIndex),
     String(chosenOption),
@@ -60,10 +62,12 @@ export async function runFinaliseQuestion(
 ): Promise<number> {
   const result = await redis.eval(
     finaliseQuestionLua,
-    3,
+    5,
     gameKeys.game(gameId),
     gameKeys.answers(gameId, questionIndex),
     gameKeys.scores(gameId),
+    gameKeys.streaks(gameId),
+    gameKeys.players(gameId),
     String(questionIndex),
     String(multiplier)
   );

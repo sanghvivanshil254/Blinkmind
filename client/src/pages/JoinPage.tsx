@@ -1,5 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { AppTour } from "../components/AppTour";
+import { BackButton } from "../components/BackButton";
 import { BrandHeader } from "../components/BrandHeader";
 import { setPlayerToken } from "../socket";
 
@@ -21,6 +23,7 @@ export function JoinPage() {
       return null;
     }
   });
+  const [tourOpen, setTourOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -51,7 +54,26 @@ export function JoinPage() {
 
   return (
     <main className="page">
+      <div className="back-bar">
+        <BackButton fallbackTo="/auth" label="Account" />
+        {signedInUser?.role === "player" && (
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => setTourOpen(true)}
+          >
+            Take tour
+          </button>
+        )}
+      </div>
       <BrandHeader showSubtitle />
+      {signedInUser?.role === "player" && (
+        <AppTour
+          role="player"
+          open={tourOpen}
+          onClose={() => setTourOpen(false)}
+        />
+      )}
       <section className="card">
         <form className="stack" onSubmit={onSubmit}>
           <label htmlFor="join-pin">
