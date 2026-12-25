@@ -8,6 +8,7 @@ import { recoverTimers } from "./game/engine.js";
 import { redis } from "./redis/index.js";
 import { createAdminRouter } from "./routes/admin.js";
 import { createApiRouter } from "./routes/api.js";
+import { createAuthRouter, seedDemoUsers } from "./routes/auth.js";
 import { attachSockets } from "./sockets/index.js";
 
 async function main() {
@@ -21,6 +22,7 @@ async function main() {
   });
 
   app.use(createApiRouter(io));
+  app.use(createAuthRouter());
   app.use(createAdminRouter(io));
   app.use(
     (
@@ -37,6 +39,7 @@ async function main() {
 
   await redis.connect();
   await initDb();
+  await seedDemoUsers();
   await recoverTimers(io);
 
   httpServer.listen(config.port, () => {

@@ -3,6 +3,7 @@ import { AdminDashboardPage } from "./pages/AdminDashboardPage";
 import { AdminGameDetailPage } from "./pages/AdminGameDetailPage";
 import { AdminLoginPage } from "./pages/AdminLoginPage";
 import { AdminQuizzesPage } from "./pages/AdminQuizzesPage";
+import { AuthPage } from "./pages/AuthPage";
 import { HostGamePage } from "./pages/HostGamePage";
 import { JoinPage } from "./pages/JoinPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -14,6 +15,9 @@ export function App() {
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Routes>
         <Route path="/" element={<JoinPage />} />
+        <Route path="/auth" element={<AuthPage />} />
+        <Route path="/login" element={<AuthPage defaultMode="login" />} />
+        <Route path="/register" element={<AuthPage defaultMode="register" />} />
         <Route path="/host/new" element={<QuizBuilderPage />} />
         <Route path="/host/:gameId" element={<HostGamePage />} />
         <Route path="/play/:gameId" element={<PlayerGamePage />} />

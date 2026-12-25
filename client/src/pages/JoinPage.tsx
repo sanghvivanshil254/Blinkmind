@@ -7,7 +7,20 @@ export function JoinPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [pin, setPin] = useState(params.get("pin") ?? "");
-  const [nickname, setNickname] = useState("");
+  const [nickname, setNickname] = useState(
+    () => localStorage.getItem("blinkmind:lastNickname") ?? ""
+  );
+  const [signedInUser, setSignedInUser] = useState<{
+    name: string;
+    role: string;
+  } | null>(() => {
+    try {
+      const raw = sessionStorage.getItem("blinkmind:user");
+      return raw ? (JSON.parse(raw) as { name: string; role: string }) : null;
+    } catch {
+      return null;
+    }
+  });
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -78,6 +91,38 @@ export function JoinPage() {
         <Link to="/host/new" style={{ color: "var(--color-primary)", fontWeight: 700 }}>
           Host a quiz →
         </Link>
+        {" · "}
+        {signedInUser ? (
+          <>
+            <span className="muted">
+              {signedInUser.name} ({signedInUser.role})
+            </span>{" "}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{ marginLeft: 4 }}
+              onClick={() => {
+                const token = sessionStorage.getItem("blinkmind:authToken");
+                if (token) {
+                  void fetch("/api/auth/logout", {
+                    method: "POST",
+                    headers: { Authorization: `Bearer ${token}` },
+                  }).catch(() => {});
+                }
+                sessionStorage.removeItem("blinkmind:authToken");
+                sessionStorage.removeItem("blinkmind:user");
+                sessionStorage.removeItem("blinkmind:adminToken");
+                setSignedInUser(null);
+              }}
+            >
+              Sign out
+            </button>
+          </>
+        ) : (
+          <Link to="/auth" className="link-primary">
+            Sign in / Register
+          </Link>
+        )}
       </p>
     </main>
   );

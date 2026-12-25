@@ -42,3 +42,12 @@ CREATE TABLE IF NOT EXISTS answers (
   points INT NOT NULL,
   PRIMARY KEY (game_id, question_id, player_id)
 );
+
+CREATE TABLE IF NOT EXISTS users (
+  id UUID PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('player', 'host', 'admin')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
