@@ -70,4 +70,17 @@ This is the planned scaling design, not something v1 proves:
 
 ## Load test results (1,000 simulated players)
 
-_Not yet executed in this environment (Docker, PostgreSQL, and Redis are not installed locally). Run the command above against your local/hosted Postgres + Redis and paste the generated Markdown table here._
+Measured locally on Windows (Node v24, Redis 8.12.2 with AOF, PostgreSQL 19.0-4) using `npx tsx tests/load/load-test.ts --players=1000`:
+
+| Metric | Value |
+| --- | --- |
+| HTTP join sanity check (1 player) | 7.3 ms |
+| Connected sockets | 1000 / 1000 (832 ms) |
+| Concurrent answer wave duration | 148.6 ms |
+| Ack latency avg / p50 | 75.6 ms / 60.5 ms |
+| Ack latency p95 / p99 / max | 108.3 ms / 109.7 ms / 109.8 ms |
+| Accepted / Duplicate / Late / Invalid | 1000 / 0 / 0 / 0 |
+| Errors (connect / sync / answer) | 0 / 0 / 0 (total: 0) |
+| Redis saved answers / Reveal leaderboard | 1000 / 10 entries |
+
+> Note: 1 player joined via `POST /api/games/join` (sanity check); the remaining 999 players were seeded directly into PostgreSQL + Redis to avoid the per-IP HTTP join limiter (30/min/IP) from localhost.
